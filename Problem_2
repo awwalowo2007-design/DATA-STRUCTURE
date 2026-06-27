@@ -1,0 +1,58 @@
+// PART 1
+
+// ps is a global variable — the procedure writes into it (OUT parameter)
+// v1 and v2 are IN parameters (read only)
+
+PROCEDURE dot_product(IN v1[], IN v2[])
+  ps ← 0
+  FOR i FROM 0 TO length(v1) - 1 DO
+    ps ← ps + (v1[i] × v2[i])
+  END FOR
+END PROCEDURE
+
+
+//PART 2
+BEGIN
+  READ n                        // number of pairs to check
+
+  FOR k FROM 1 TO n DO
+    READ v1[], v2[]             // read each pair of vectors
+
+    CALL dot_product(v1, v2)   // ps is updated by the procedure
+
+    IF ps = 0 THEN
+      PRINT "v1 and v2 are orthogonal"
+    ELSE
+      PRINT "v1 and v2 are NOT orthogonal"
+    END IF
+  END FOR
+END
+
+// Part 3: Modified to use a Function instead
+
+// ps is now LOCAL — the function returns it instead of using a global
+
+FUNCTION dot_product(IN v1[], IN v2[]) : INTEGER
+  ps ← 0
+  FOR i FROM 0 TO length(v1) - 1 DO
+    ps ← ps + (v1[i] × v2[i])
+  END FOR
+  RETURN ps
+END FUNCTION
+
+// The calling algorithm changes to use the returned value:
+BEGIN
+  READ n
+
+  FOR k FROM 1 TO n DO
+    READ v1[], v2[]
+
+    result ← dot_product(v1, v2)    // store the returned value
+
+    IF result = 0 THEN
+      PRINT "v1 and v2 are orthogonal"
+    ELSE
+      PRINT "v1 and v2 are NOT orthogonal"
+    END IF
+  END FOR
+END

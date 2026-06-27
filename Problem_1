@@ -1,0 +1,31 @@
+BEGIN
+  SET sum ← 0
+
+  // Step 1: elements in Set1 that are NOT in Set2
+  FOR i FROM 0 TO length(Set1) - 1 DO
+    found ← FALSE
+    FOR j FROM 0 TO length(Set2) - 1 DO
+      IF Set1[i] = Set2[j] THEN
+        found ← TRUE
+      END IF
+    END FOR
+    IF found = FALSE THEN
+      sum ← sum + Set1[i]
+    END IF
+  END FOR
+
+  // Step 2: vice versa — elements in Set2 NOT in Set1
+  FOR i FROM 0 TO length(Set2) - 1 DO
+    found ← FALSE
+    FOR j FROM 0 TO length(Set1) - 1 DO
+      IF Set2[i] = Set1[j] THEN
+        found ← TRUE
+      END IF
+    END FOR
+    IF found = FALSE THEN
+      sum ← sum + Set2[i]
+    END IF
+  END FOR
+
+  PRINT sum
+END
